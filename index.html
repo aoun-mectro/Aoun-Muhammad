@@ -374,6 +374,29 @@
       text-align: center;
     }
   }
+
+  /* Usability */
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 18px 0; }
+  a, .hero-content .eyebrow, .card .tag, .citation { color: #1f6f65; }
+  .nav-links a { color: var(--ink); padding: 6px 0; }
+  .nav-links a:hover { color: #1f6f65; text-decoration: underline; }
+  .btn-primary, .btn-primary:hover { color: var(--bg); }
+  .btn-primary:hover { background: #1f6f65; }
+  .btn-secondary { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #1f6f65; outline-offset: 3px; }
+  section { padding: 64px 0; }
+  .contact-actions { flex-wrap: wrap; margin-top: 20px; }
+  @media (max-width: 768px) {
+    html { scroll-padding-top: 96px; }
+    nav { flex-direction: column; gap: 8px; padding: 12px 0; }
+    .nav-links { gap: 4px 14px; font-size: 0.8rem; }
+    header.hero { padding: 40px 0; gap: 32px; }
+    .research-grid, #about, #reading { text-align: left; }
+    #about .sec-head p { margin-left: 0; }
+    .contact-actions { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -396,11 +419,12 @@
       <div class="hero-content">
         <div class="eyebrow">Mechatronics Student & Maker</div>
         <h1>Building tools that teach.</h1>
-        <p>I am the group leader behind Moodkey and PROTOKIDS. I design open-source hardware and IoT devices that make technology accessible, interactive, and fun for children.</p>
+        <p>I lead PROTOKIDS, a team of three building Moodkey. I want to make open-source hardware and IoT devices that make technology accessible, interactive, and fun for children.</p>
         <div class="hero-actions">
           <a href="https://github.com/aoun-mectro" target="_blank" class="btn btn-primary">GitHub Profile</a>
           <a href="https://wokwi.com/projects/481130722911533057" target="_blank" class="btn btn-secondary">Live Simulation</a>
           <a href="https://www.linkedin.com/in/aoun-khawar-56a084410" target="_blank" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://www.youtube.com/@AounMuhammad-z4p" target="_blank" class="btn btn-secondary">YouTube</a>
         </div>
       </div>
       <div class="hero-image">
@@ -429,10 +453,7 @@
         </div>
         <div class="research-card">
           <h3>Inspiration & Mechatronics</h3>
-          <p>My path into Mechatronics was heavily inspired by early research combining machine learning with brain imaging. A key paper I studied was:</p>
-          <div class="citation">
-            Naseer, N., &amp; Hong, K.-S. (2015). "fNIRS-based brain-computer interfaces: a review." <em>Frontiers in Human Neuroscience</em>, 9, 3.
-          </div>
+          <p>My path into Mechatronics was heavily inspired by early research combining machine learning with brain imaging.</p>
           <p style="margin-top: 16px;">I was also deeply inspired by MRI research on human emotions—specifically how neural correlates of emotion can be visualised and decoded. This intersection of physical machinery (MRI), signal processing, and human feeling motivated me to study Mechatronics, so I can build the next generation of these tools.</p>
         </div>
       </div>
@@ -470,9 +491,9 @@
         <div class="card">
           <span class="tag">IoT & Education</span>
           <h3>Moodkey</h3>
-          <p>A pocket-sized ESP32 interactive robotic keychain. It features an OLED face that reacts to touch, motion, and sound. Designed as an open-source learning tool for children to explore coding and electronics.</p>
+          <p>A pocket-sized ESP32 interactive robotic keychain. Its OLED face is being developed in three stages: button input, then motion, then sound. Designed as an open-source learning tool for children to explore coding and electronics.</p>
           <div class="card-links">
-            <a href="https://github.com/aoun-mectro" target="_blank">Source Code &rarr;</a>
+            <a href="https://github.com/aoun-mectro" target="_blank">GitHub &rarr;</a>
             <a href="https://wokwi.com/projects/481130722911533057" target="_blank">Wokwi Demo &rarr;</a>
           </div>
         </div>
@@ -507,6 +528,11 @@
       <div class="sec-head">
         <h2>Contact</h2>
         <p>Email me at <a href="mailto:aoun.mechtro@gmail.com">aoun.mechtro@gmail.com</a></p>
+        <div class="hero-actions contact-actions">
+          <button type="button" class="btn btn-primary" id="copy">Copy email</button>
+          <a href="https://www.linkedin.com/in/aoun-khawar-56a084410" target="_blank" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://www.youtube.com/@AounMuhammad-z4p" target="_blank" class="btn btn-secondary">YouTube</a>
+        </div>
       </div>
     </section>
 
@@ -515,11 +541,19 @@
       <div class="footer-links">
         <a href="https://github.com/aoun-mectro">GitHub</a>
         <a href="https://www.linkedin.com/in/aoun-khawar-56a084410" target="_blank">LinkedIn</a>
+        <a href="https://www.youtube.com/@AounMuhammad-z4p" target="_blank">YouTube</a>
         <a href="mailto:aoun.mechtro@gmail.com">Email</a>
       </div>
     </footer>
 
   </div>
 
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy email'; }, 2000); };
+  if (!navigator.clipboard) return done('Select the address above');
+  navigator.clipboard.writeText('aoun.mechtro@gmail.com').then(function () { done('Copied'); }, function () { done('Select the address above'); });
+});
+</script>
 </body>
 </html>
